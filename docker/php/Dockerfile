@@ -73,7 +73,7 @@ COPY --chown=$USERNAME:$GROUPNAME ./docker/php/.env.${DEPLOY_ENV} ./.env
 COPY --chown=$USERNAME:$GROUPNAME ./src/composer.json ./src/composer.lock .
 RUN sed -i 's/\r//' ./.env
 USER $USERNAME
-RUN composer update \
+RUN composer install \
     --no-interaction \
     --prefer-dist \
     --no-scripts \

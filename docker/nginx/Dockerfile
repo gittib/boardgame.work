@@ -1,4 +1,4 @@
-ARG NGINX_BASE_STATE=nginx_with_dhparam
+ARG NGINX_BASE_STAGE=nginx_with_dhparam
 
 FROM nginx:1.27-bookworm AS base
 ENV TZ=Asia/Tokyo
@@ -34,7 +34,7 @@ FROM nginx_base AS nginx_with_dhparam
 COPY ./docker/nginx/dhparam.pem /etc/nginx/dhparam.pem
 
 
-FROM ${NGINX_BASE_STATE} AS app
+FROM ${NGINX_BASE_STAGE} AS app
 ARG SERVER_NAME
 ARG PHP_CONTAINER_NAME
 ARG SSL_PORT=443

@@ -8,7 +8,7 @@ services:
         - SERVER_NAME=localhost
         - PHP_CONTAINER_NAME=local-php
         - DEFAULT_CONF_FILE_NAME=local-default.conf
-        - NGINX_BASE_STATE=nginx_base
+        - NGINX_BASE_STAGE=nginx_base
     depends_on:
       - php
     ports:
