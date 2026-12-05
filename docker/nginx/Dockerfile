@@ -13,7 +13,7 @@ RUN curl -sL https://deb.nodesource.com/setup_lts.x | bash - && \
   apt-get clean && rm -rf /var/lib/apt/lists/* && \
   npm install npm@latest -g
 WORKDIR /var/www/html/
-COPY ./src/package.json ./src/package-lock.json .
+COPY ./src/package.json ./src/package-lock.json ./
 RUN npm ci
 COPY ./src/resources/ ./resources/
 COPY ./src/vite.config.js .

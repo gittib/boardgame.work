@@ -42,12 +42,12 @@ RUN curl -sL https://deb.nodesource.com/setup_lts.x | bash - && \
   apt-get -y install --no-install-recommends nodejs && \
   apt-get clean && rm -rf /var/lib/apt/lists/* && \
   npm install npm@latest -g
-COPY ./src/package-lock.json ./src/package.json .
+COPY ./src/package-lock.json ./src/package.json ./
 RUN npm ci --include=dev
 
 
 FROM node_base AS assets
-COPY ./src/vite.config.js ./src/webpack.mix.js .
+COPY ./src/vite.config.js ./src/webpack.mix.js ./
 COPY ./src/resources/ ./resources/
 RUN npm run build
 
@@ -70,7 +70,7 @@ RUN groupadd -g $GID $GROUPNAME && \
     mkdir -p /composer && chown -R $USERNAME:$GROUPNAME /composer
 WORKDIR /var/www/html
 COPY --chown=$USERNAME:$GROUPNAME ./docker/php/.env.${DEPLOY_ENV} ./.env
-COPY --chown=$USERNAME:$GROUPNAME ./src/composer.json ./src/composer.lock .
+COPY --chown=$USERNAME:$GROUPNAME ./src/composer.json ./src/composer.lock ./
 RUN sed -i 's/\r//' ./.env
 USER $USERNAME
 RUN composer install \
