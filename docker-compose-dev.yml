@@ -14,14 +14,18 @@ services:
       - 8443:443
       - 8080:80
     volumes:
-      - ./src/public:/var/www/html/public
+      # certbotの生成物をnginxコンテナにマウントする
       - ./docker/nginx/etc/letsencrypt:/etc/letsencrypt
+      - ./docker/nginx/certbot-webroot:/var/www/html/public/.well-known/acme-challenge
+
+      # nginxのログをホストにマウントする
       - ./docker/nginx/logs:/var/log/nginx
   certbot:
-    image: certbot/certbot:v1.7.0
+    image: certbot/certbot:latest
     volumes:
+      # certbotの生成物をnginxコンテナにマウントするためvolumesを共有する
       - ./docker/nginx/etc/letsencrypt:/etc/letsencrypt
-      - ./src/public:/var/www/html
+      - ./docker/nginx/certbot-webroot:/var/www/html/public/.well-known/acme-challenge
     command: ["--version"]
   php:
     container_name: develop-php
@@ -32,24 +36,6 @@ services:
         - DEPLOY_ENV=develop
     ports:
       - 9001:9000
-    volumes:
-      - ./src/app:/var/www/html/app/
-      - ./src/bootstrap:/var/www/html/bootstrap/
-      - ./src/config:/var/www/html/config/
-      - ./src/database:/var/www/html/database/
-      - ./src/public:/var/www/html/public/
-      - ./src/resources:/var/www/html/resources/
-      - ./src/routes:/var/www/html/routes/
-      - ./src/tests:/var/www/html/tests/
-      - ./src/.gitignore:/var/www/html/.gitignore
-      - ./src/composer.json:/var/www/html/composer.json
-      - ./src/composer.lock:/var/www/html/composer.lock
-      - ./src/package-lock.json:/var/www/html/package-lock.json
-      - ./src/package.json:/var/www/html/package.json
-      - ./src/phpunit.xml:/var/www/html/phpunit.xml
-      - ./src/server.php:/var/www/html/server.php
-      - ./src/vite.config.js:/var/www/html/vite.config.js
-      - ./src/webpack.mix.js:/var/www/html/webpack.mix.js
   db:
     container_name: develop-db
     image: mysql:8

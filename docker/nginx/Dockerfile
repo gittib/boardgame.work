@@ -2,7 +2,7 @@ ARG NGINX_BASE_STAGE=nginx_with_dhparam
 
 FROM nginx:1.27-bookworm AS base
 ENV TZ=Asia/Tokyo
-RUN apt-get update && apt-get upgrade -y && \
+RUN apt-get update && \
     apt-get install -y --no-install-recommends vim curl && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
@@ -13,10 +13,10 @@ RUN curl -sL https://deb.nodesource.com/setup_lts.x | bash - && \
   apt-get clean && rm -rf /var/lib/apt/lists/* && \
   npm install npm@latest -g
 WORKDIR /var/www/html/
-COPY ./src/package.json ./src/package-lock.json .
+COPY ./src/package.json ./src/package-lock.json ./
 RUN npm ci
 COPY ./src/resources/ ./resources/
-COPY ./src/vite.config.js .
+COPY ./src/vite.config.js ./
 RUN npm run build
 
 

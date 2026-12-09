@@ -15,7 +15,6 @@ services:
       - 8080:80
     volumes:
       - ./src/public:/var/www/html/public
-      - ./docker/nginx/etc/letsencrypt:/etc/letsencrypt
       - ./docker/nginx/logs:/var/log/nginx
   php:
     container_name: local-php
