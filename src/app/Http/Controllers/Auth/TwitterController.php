@@ -12,9 +12,14 @@ class TwitterController extends Controller
 {
     public function redirectToProvider(Request $request) {
         if (config('app.env') == 'local') {
-            $user = User::firstOrCreate([
-                'name' => 'penski-local',
+            $user = User::firstOrNew([
+                'is_admin' => true,
             ]);
+            if (!$user->exists) {
+                $user->name = 'penski-local';
+                $user->is_admin = true;
+                $user->save();
+            }
             Auth::login($user);
             return redirect()->intended(route('my_page'));
         } else {
