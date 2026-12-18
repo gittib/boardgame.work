@@ -10,23 +10,10 @@ services:
         - SSL_PORT=8443
     depends_on:
       - php
-    ports:
-      - 8443:443
-      - 8080:80
+    networks:
+      - proxy
     volumes:
-      # certbotの生成物をnginxコンテナにマウントする
-      - ./docker/nginx/etc/letsencrypt:/etc/letsencrypt
-      - ./docker/nginx/certbot-webroot:/var/www/html/public/.well-known/acme-challenge
-
-      # nginxのログをホストにマウントする
       - ./docker/nginx/logs:/var/log/nginx
-  certbot:
-    image: certbot/certbot:latest
-    volumes:
-      # certbotの生成物をnginxコンテナにマウントするためvolumesを共有する
-      - ./docker/nginx/etc/letsencrypt:/etc/letsencrypt
-      - ./docker/nginx/certbot-webroot:/var/www/html/public/.well-known/acme-challenge
-    command: ["--version"]
   php:
     container_name: develop-php
     build:
@@ -34,8 +21,6 @@ services:
       dockerfile: ./docker/php/Dockerfile
       args:
         - DEPLOY_ENV=develop
-    ports:
-      - 9001:9000
   db:
     container_name: develop-db
     image: mysql:8
@@ -43,7 +28,10 @@ services:
     volumes:
       - develop-db-store:/var/lib/mysql
       - ./docker/db/conf.d:/etc/mysql/conf.d
-    ports:
-      - 28002:3306
 volumes:
   develop-db-store:
+
+networks:
+  proxy:
+    name: edge-net
+    external: true

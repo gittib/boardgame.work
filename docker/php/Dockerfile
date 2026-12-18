@@ -9,13 +9,9 @@ ENV TZ=Asia/Tokyo \
   # composer environment
   COMPOSER_ALLOW_SUPERUSER=1 \
   COMPOSER_HOME=/composer
-RUN apt-get update && apt-get -y upgrade && \
+RUN apt-get update && \
   apt-get -y install --no-install-recommends \
-    build-essential \
-    checkinstall \
-    curl \
     libicu-dev \
-    libonig-dev \
     libtidy-dev \
     libzip-dev \
     locales \
@@ -34,7 +30,8 @@ RUN apt-get update && apt-get -y upgrade && \
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 RUN composer config -g process-timeout 3600 && \
     composer config -g repos.packagist composer https://packagist.org
-
+ENV LANG=ja_JP.UTF-8 \
+  LC_ALL=ja_JP.UTF-8
 
 FROM base AS node_base
 WORKDIR /var/www/html

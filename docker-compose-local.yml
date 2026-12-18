@@ -8,7 +8,6 @@ services:
         - SERVER_NAME=localhost
         - PHP_CONTAINER_NAME=local-php
         - DEFAULT_CONF_FILE_NAME=local-default.conf
-        - NGINX_BASE_STAGE=nginx_base
     depends_on:
       - php
     ports:
@@ -24,8 +23,6 @@ services:
       args:
         - DEPLOY_ENV=local
         - APP_BASE_STAGE=local_base
-    ports:
-      - 9001:9000
     volumes:
       - ./src/app:/var/www/html/app/
       - ./src/bootstrap:/var/www/html/bootstrap/
@@ -51,7 +48,5 @@ services:
     volumes:
       - local-db-store:/var/lib/mysql
       - ./docker/db/conf.d:/etc/mysql/conf.d
-    ports:
-      - 28002:3306
 volumes:
   local-db-store:
