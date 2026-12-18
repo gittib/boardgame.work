@@ -6,6 +6,8 @@ ARG GROUPNAME=myuser
 
 FROM php:8.3-fpm-bookworm AS base
 ENV TZ=Asia/Tokyo \
+  LANG=ja_JP.UTF-8 \
+  LC_ALL=ja_JP.UTF-8 \
   # composer environment
   COMPOSER_ALLOW_SUPERUSER=1 \
   COMPOSER_HOME=/composer
@@ -30,8 +32,6 @@ RUN apt-get update && \
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 RUN composer config -g process-timeout 3600 && \
     composer config -g repos.packagist composer https://packagist.org
-ENV LANG=ja_JP.UTF-8 \
-  LC_ALL=ja_JP.UTF-8
 
 FROM base AS node_base
 WORKDIR /var/www/html
