@@ -3,7 +3,8 @@ services:
     container_name: local-nginx
     build:
       context: .
-      dockerfile: ./docker/nginx/Dockerfile
+      dockerfile: ./docker/Dockerfile
+      target: nginx_app
       args:
         - SERVER_NAME=localhost
         - PHP_CONTAINER_NAME=local-php
@@ -19,7 +20,8 @@ services:
     container_name: local-php
     build:
       context: .
-      dockerfile: ./docker/php/Dockerfile
+      dockerfile: ./docker/Dockerfile
+      target: php_app
       args:
         - DEPLOY_ENV=local
         - APP_BASE_STAGE=local_base

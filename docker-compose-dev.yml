@@ -3,7 +3,8 @@ services:
     container_name: develop-nginx
     build:
       context: .
-      dockerfile: ./docker/nginx/Dockerfile
+      dockerfile: ./docker/Dockerfile
+      target: nginx_app
       args:
         - SERVER_NAME=laravel-dev.boardgame.work
         - PHP_CONTAINER_NAME=develop-php
@@ -11,14 +12,15 @@ services:
     depends_on:
       - php
     networks:
-      - proxy
+      - edge-net
     volumes:
       - ./docker/nginx/logs:/var/log/nginx
   php:
     container_name: develop-php
     build:
       context: .
-      dockerfile: ./docker/php/Dockerfile
+      dockerfile: ./docker/Dockerfile
+      target: php_app
       args:
         - DEPLOY_ENV=develop
   db:
@@ -32,6 +34,5 @@ volumes:
   develop-db-store:
 
 networks:
-  proxy:
-    name: edge-net
+  edge-net:
     external: true
