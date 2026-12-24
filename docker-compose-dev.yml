@@ -6,9 +6,8 @@ services:
       dockerfile: ./docker/Dockerfile
       target: nginx_app
       args:
-        - SERVER_NAME=laravel-dev.boardgame.work
+        - SERVER_NAME=laravel-dev2.boardgame.work
         - PHP_CONTAINER_NAME=develop-php
-        - SSL_PORT=8443
     depends_on:
       - php
     networks:
