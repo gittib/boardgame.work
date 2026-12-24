@@ -5,3 +5,7 @@ sangeki.boardgame.work {
 laravel-dev.boardgame.work {
   reverse_proxy develop-nginx:80
 }
+
+laravel-dev2.boardgame.work {
+  reverse_proxy develop-nginx:80
+}
