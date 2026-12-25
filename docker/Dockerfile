@@ -116,6 +116,7 @@ RUN apt-get update && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 COPY ./docker/nginx/${DEFAULT_CONF_FILE_NAME} /etc/nginx/conf.d/default.conf
 COPY ./docker/nginx/nginx.conf /etc/nginx/nginx.conf
+COPY ./src/public ./public
 COPY --from=assets /var/www/html/public/build ./public/build
 COPY ./docker/.vimrc /root
 RUN sed -i 's/\r//' /root/.vimrc && \

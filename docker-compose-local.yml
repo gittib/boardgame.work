@@ -13,9 +13,13 @@ services:
       - php
     ports:
       - 8080:80
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     volumes:
       - ./src/public:/var/www/html/public
-      - ./docker/nginx/logs:/var/log/nginx
   php:
     container_name: local-php
     build:
@@ -49,6 +53,5 @@ services:
     env_file: ./docker/php/.env.local
     volumes:
       - local-db-store:/var/lib/mysql
-      - ./docker/db/conf.d:/etc/mysql/conf.d
 volumes:
   local-db-store:

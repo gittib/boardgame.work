@@ -1,0 +1,52 @@
+name: sangeki-boardgame-production
+services:
+  nginx:
+    container_name: production-nginx
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+      target: nginx_app
+      args:
+        - SERVER_NAME=sangeki.boardgame.work
+        - PHP_CONTAINER_NAME=production-php
+    depends_on:
+      - php
+    networks:
+      - default
+      - edge-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+  php:
+    container_name: production-php
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+      target: php_app
+      args:
+        - DEPLOY_ENV=production
+    depends_on:
+      - db
+    volumes:
+      - production-storage-app:/var/www/html/storage/app
+      - production-sessions:/var/www/html/storage/framework/sessions
+      - production-logs:/var/www/html/storage/logs
+  db:
+    container_name: production-db
+    restart: unless-stopped
+    image: mysql:8
+    env_file: ./docker/php/.env.production
+    volumes:
+      - production-db-store:/var/lib/mysql
+volumes:
+  production-db-store:
+  production-storage-app:
+  production-sessions:
+  production-logs:
+networks:
+  edge-net:
+    external: true

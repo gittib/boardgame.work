@@ -1,5 +1,5 @@
 sangeki.boardgame.work {
-  reverse_proxy prod-nginx:80
+  reverse_proxy production-nginx:80
 }
 
 laravel-dev.boardgame.work {

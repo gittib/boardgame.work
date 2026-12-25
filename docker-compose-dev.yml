@@ -1,3 +1,4 @@
+name: sangeki-boardgame-develop
 services:
   nginx:
     container_name: develop-nginx
@@ -11,7 +12,13 @@ services:
     depends_on:
       - php
     networks:
+      - default
       - edge-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "2"
   php:
     container_name: develop-php
     build:
@@ -26,7 +33,6 @@ services:
     env_file: ./docker/php/.env.develop
     volumes:
       - develop-db-store:/var/lib/mysql
-      - ./docker/db/conf.d:/etc/mysql/conf.d
 volumes:
   develop-db-store:
 
