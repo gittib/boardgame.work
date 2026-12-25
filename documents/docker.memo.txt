@@ -1,4 +1,13 @@
+## 初回のみ：リバースプロキシ用の共用ネットワークを作成
+docker network create edge-net
 
-openssl dhparam -out ./docker/nginx/dhparam.pem 4096
+## 開発環境の起動・更新
+docker compose -f docker-compose-dev.yml up -d --build
+docker compose -f docker-compose-dev.yml exec php php artisan migrate --force
 
-docker compose -f docker-compose-dev.yml run --rm certbot certonly --webroot -w /var/www/html -d laravel-dev.boardgame.work
+## リバースプロキシの起動（SSL証明書の取得・更新はCaddyが自動で行う）
+docker compose -f docker-compose-proxy.yml up -d
+
+## Caddyfileを変更したとき
+docker compose -f docker-compose-proxy.yml restart proxy
+docker logs --tail 50 edge-proxy

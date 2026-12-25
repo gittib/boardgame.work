@@ -2,6 +2,7 @@ name: sangeki-boardgame-develop
 services:
   nginx:
     container_name: develop-nginx
+    restart: unless-stopped
     build:
       context: .
       dockerfile: ./docker/Dockerfile
@@ -10,7 +11,9 @@ services:
         - SERVER_NAME=laravel-dev2.boardgame.work
         - PHP_CONTAINER_NAME=develop-php
     depends_on:
-      - php
+      php:
+        condition: service_started
+        restart: true
     networks:
       - default
       - edge-net
@@ -21,20 +24,31 @@ services:
         max-file: "2"
   php:
     container_name: develop-php
+    restart: unless-stopped
     build:
       context: .
       dockerfile: ./docker/Dockerfile
       target: php_app
       args:
         - DEPLOY_ENV=develop
+    depends_on:
+      - db
+    volumes:
+      - develop-storage-app:/var/www/html/storage/app
+      - develop-sessions:/var/www/html/storage/framework/sessions
+      - develop-logs:/var/www/html/storage/logs
   db:
     container_name: develop-db
+    restart: unless-stopped
     image: mysql:8
     env_file: ./docker/php/.env.develop
     volumes:
       - develop-db-store:/var/lib/mysql
 volumes:
   develop-db-store:
+  develop-storage-app:
+  develop-sessions:
+  develop-logs:
 
 networks:
   edge-net:

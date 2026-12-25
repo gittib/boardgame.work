@@ -1,11 +1,11 @@
-sangeki.boardgame.work {
-  reverse_proxy production-nginx:80
-}
-
-laravel-dev.boardgame.work {
-  reverse_proxy develop-nginx:80
-}
-
+# 新開発環境
 laravel-dev2.boardgame.work {
   reverse_proxy develop-nginx:80
 }
+
+# 本番環境
+# DNSを新VPSに向けるタイミングでコメントアウトを外す。
+# 旧VPSを向いている間に有効にすると、証明書の取得に失敗し続ける。
+#sangeki.boardgame.work {
+#  reverse_proxy production-nginx:80
+#}

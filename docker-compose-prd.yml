@@ -11,7 +11,9 @@ services:
         - SERVER_NAME=sangeki.boardgame.work
         - PHP_CONTAINER_NAME=production-php
     depends_on:
-      - php
+      php:
+        condition: service_started
+        restart: true
     networks:
       - default
       - edge-net

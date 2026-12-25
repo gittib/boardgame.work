@@ -10,7 +10,9 @@ services:
         - PHP_CONTAINER_NAME=local-php
         - DEFAULT_CONF_FILE_NAME=local-default.conf
     depends_on:
-      - php
+      php:
+        condition: service_started
+        restart: true
     ports:
       - 8080:80
     logging:
