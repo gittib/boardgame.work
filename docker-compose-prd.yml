@@ -33,6 +33,11 @@ services:
         - DEPLOY_ENV=production
     depends_on:
       - db
+    logging:
+      driver: json-file
+      options:
+        max-size: "10k"
+        max-file: "2"
     volumes:
       - production-storage-app:/var/www/html/storage/app
       - production-sessions:/var/www/html/storage/framework/sessions
@@ -42,6 +47,11 @@ services:
     restart: unless-stopped
     image: mysql:8
     env_file: ./docker/php/.env.production
+    logging:
+      driver: json-file
+      options:
+        max-size: "10k"
+        max-file: "2"
     volumes:
       - production-db-store:/var/lib/mysql
 volumes:
