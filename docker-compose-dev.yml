@@ -12,8 +12,6 @@ services:
       - php
     networks:
       - edge-net
-    volumes:
-      - ./docker/nginx/logs:/var/log/nginx
   php:
     container_name: develop-php
     build:
