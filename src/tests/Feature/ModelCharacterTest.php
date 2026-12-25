@@ -3,13 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\Character;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class ModelCharacterTest extends TestCase
 {
-    /**
-     * @dataProvider attrProvider
-     */
+    #[DataProvider('attrProvider')]
     public function test_has_attr(string $attrSet, string $attr): void
     {
         $chara = new Character([
@@ -61,9 +60,7 @@ class ModelCharacterTest extends TestCase
         return $ret;
     }
 
-    /**
-     * @dataProvider sexAttrProvider
-     */
+    #[DataProvider('sexAttrProvider')]
     public function test_sex_attr_check(string $attrSet, string $sex): void
     {
         $chara = new Character([

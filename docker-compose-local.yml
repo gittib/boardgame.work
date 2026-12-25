@@ -48,7 +48,6 @@ services:
       - ./src/phpunit.xml:/var/www/html/phpunit.xml
       - ./src/server.php:/var/www/html/server.php
       - ./src/vite.config.js:/var/www/html/vite.config.js
-      - ./src/webpack.mix.js:/var/www/html/webpack.mix.js
   db:
     container_name: local-db
     image: mysql:8

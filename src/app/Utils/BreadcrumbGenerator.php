@@ -10,7 +10,7 @@ class BreadcrumbGenerator {
     }
 
     public function getBreadcrumbs(PageType $pageType, array $params = []) {
-        $lastVisitPage = PageType::tryFrom(request()->cookie('last_visit_list'));
+        $lastVisitPage = PageType::tryFrom(request()->cookie('last_visit_list') ?? '');
         switch($pageType) {
         case PageType::Top:
             return [

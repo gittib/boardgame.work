@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Http\Middleware\DevBasicAuth;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class PageAccessTest extends TestCase
@@ -15,11 +16,7 @@ class PageAccessTest extends TestCase
         $this->withoutMiddleware(DevBasicAuth::class);
     }
 
-    /**
-     * @dataProvider routeProvider
-     *
-     * @return void
-     */
+    #[DataProvider('routeProvider')]
     public function test_route($route, $login, $status)
     {
         if ($login) {
@@ -43,11 +40,7 @@ class PageAccessTest extends TestCase
         ])->mapWithKeys(fn($it) => [$it[0] => $it]);
     }
 
-    /**
-     * @dataProvider setProvider
-     *
-     * @return void
-     */
+    #[DataProvider('setProvider')]
     public function test_myscenario_create($set)
     {
         $user = User::find(1);

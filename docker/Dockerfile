@@ -10,18 +10,18 @@ ARG GROUPNAME=myuser
 # ==========================================
 # 1. 共通：フロントエンドアセットビルド
 # ==========================================
-FROM node:22-bookworm-slim AS assets
+FROM node:26-trixie-slim AS assets
 WORKDIR /var/www/html
 COPY ./src/package.json ./src/package-lock.json ./
 RUN npm ci --include=dev
 COPY ./src/resources/ ./resources/
-COPY ./src/vite.config.js ./src/webpack.mix.js ./
+COPY ./src/vite.config.js ./
 RUN npm run build
 
 # ==========================================
 # 2. PHP 系統ステージ
 # ==========================================
-FROM php:8.3-fpm-bookworm AS php_base
+FROM php:8.5-fpm-trixie AS php_base
 ARG DEPLOY_ENV
 ARG UID
 ARG GID
@@ -105,7 +105,7 @@ USER ${USERNAME}
 # ==========================================
 # 3. Nginx 系統ステージ
 # ==========================================
-FROM nginx:1.27-bookworm AS nginx_app
+FROM nginx:1.30-trixie AS nginx_app
 ARG DEFAULT_CONF_FILE_NAME=default.conf
 ARG SERVER_NAME
 ARG PHP_CONTAINER_NAME
