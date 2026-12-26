@@ -2,6 +2,8 @@ docker/php/.env*
 src/.env
 src/node_modules/
 src/.phpunit.cache/
+src/bootstrap/cache/*.php
+src/storage/debugbar/*
 src/storage/framework/cache/data/*
 src/storage/framework/sessions/*
 src/storage/framework/views/*
