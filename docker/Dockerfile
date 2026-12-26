@@ -87,11 +87,10 @@ ARG USERNAME
 ARG GROUPNAME
 COPY --chown=${USERNAME}:${GROUPNAME} ./src .
 COPY --chown=${USERNAME}:${GROUPNAME} --from=assets /var/www/html/public/build/ ./public/build/
+USER ${USERNAME}
 RUN chmod a+r /composer/*.json && \
     composer dump-autoload && \
-    php artisan view:cache && \
-    chown -R ${USERNAME}:${GROUPNAME} /var/www/html/
-USER ${USERNAME}
+    php artisan view:cache
 
 
 # ==========================================
