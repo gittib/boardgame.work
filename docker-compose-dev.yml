@@ -29,8 +29,6 @@ services:
       context: .
       dockerfile: ./docker/Dockerfile
       target: php_app
-      args:
-        - DEPLOY_ENV=develop
     depends_on:
       - db
     logging:
@@ -39,6 +37,7 @@ services:
         max-size: "10k"
         max-file: "2"
     volumes:
+      - ./docker/php/.env.develop:/var/www/html/.env:ro
       - develop-storage-app:/var/www/html/storage/app
       - develop-sessions:/var/www/html/storage/framework/sessions
       - develop-logs:/var/www/html/storage/logs

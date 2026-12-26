@@ -1,3 +1,4 @@
+docker/php/.env*
 src/.env
 src/node_modules/
 src/.phpunit.cache/

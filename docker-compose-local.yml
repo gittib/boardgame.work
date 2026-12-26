@@ -29,9 +29,9 @@ services:
       dockerfile: ./docker/Dockerfile
       target: php_app
       args:
-        - DEPLOY_ENV=local
         - APP_BASE_STAGE=local_base
     volumes:
+      - ./docker/php/.env.local:/var/www/html/.env:ro
       - ./src/app:/var/www/html/app/
       - ./src/bootstrap:/var/www/html/bootstrap/
       - ./src/config:/var/www/html/config/

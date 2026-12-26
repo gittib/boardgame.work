@@ -22,7 +22,6 @@ RUN npm run build
 # 2. PHP 系統ステージ
 # ==========================================
 FROM php:8.5-fpm-trixie AS php_base
-ARG DEPLOY_ENV
 ARG UID
 ARG GID
 ARG USERNAME
@@ -63,9 +62,7 @@ RUN groupadd -g ${GID} ${GROUPNAME} && \
     sed -i 's/\r//' /root/.vimrc && \
     cp /root/.vimrc /home/${USERNAME}/.vimrc && \
     chown ${USERNAME}:${GROUPNAME} /home/${USERNAME}/.vimrc
-COPY --chown=${USERNAME}:${GROUPNAME} ./docker/php/.env.${DEPLOY_ENV} ./.env
 COPY --chown=${USERNAME}:${GROUPNAME} ./src/composer.json ./src/composer.lock ./
-RUN sed -i 's/\r//' ./.env
 USER ${USERNAME}
 RUN composer install \
     --no-interaction \
