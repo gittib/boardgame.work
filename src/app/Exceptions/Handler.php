@@ -2,6 +2,7 @@
 
 namespace App\Exceptions;
 
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Http\Request;
@@ -48,7 +49,7 @@ class Handler extends ExceptionHandler
                     return $this->renderHttpException($e);
                 }
 
-                if ($e instanceof ValidationException) {
+                if ($e instanceof ValidationException || $e instanceof AuthenticationException) {
                     // レスポンスをreturnしないことで、Laravelデフォルトのエラーハンドリングに任せる
                 } else {
                     $whoops = new Run;
